@@ -11,3 +11,6 @@ coverage/
 
 # Local application data
 data/
+
+!src/data/
+!src/data/**
