@@ -1,0 +1,189 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* BriefReady Clarity Canvas — Warm Ivory Editorial + Cobalt System */
+  --color-ivory: #f6f3ed;
+  --color-ivory-bright: #fcfaf6;
+  --color-ivory-muted: #eeeae1;
+  --color-canvas: #f6f3ed;
+  --color-surface: #fcfaf6;
+  --color-hairline: #dfd9cd;
+  --color-hairline-strong: #c8c0b0;
+
+  --color-navy: #141517;
+  --color-navy-mid: #23262d;
+  --color-navy-hover: #2a2e37;
+  --color-graphite: #22252b;
+  --color-dark-workspace: #181a1f;
+
+  --color-ink: #141517;
+  --color-ink-muted: #4b4f58;
+  --color-ink-subtle: #6e727c;
+
+  /* Electric Cobalt Accent */
+  --color-accent: #1d4ed8;
+  --color-accent-hover: #1e40af;
+  --color-electric: #2563eb;
+  --color-accent-soft: #e8eefc;
+
+  /* Semantic Evidence Tokens */
+  --color-confirmed: #047857;
+  --color-confirmed-bg: #dcfce7;
+  --color-confirmed-tint: #effaf3;
+
+  --color-unclear: #b45309;
+  --color-unclear-bg: #fef3c7;
+  --color-unclear-tint: #fdf8e7;
+
+  --color-missing: #be123c;
+  --color-missing-bg: #ffe4e6;
+  --color-missing-tint: #fff1f2;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    background-color: var(--color-ivory);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    letter-spacing: -0.02em;
+  }
+
+  h3,
+  h4 {
+    font-family: var(--font-sans);
+    text-wrap: balance;
+  }
+
+  button:not(:disabled),
+  a[href] {
+    cursor: pointer;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Architectural hairline dot-grid for the Clarity Canvas stage */
+.canvas-grid-surface {
+  background-color: #f3efe7;
+  background-image:
+    radial-gradient(rgba(20, 21, 23, 0.11) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.editorial-rule-bg {
+  background-image:
+    linear-gradient(to right, rgba(20, 21, 23, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 21, 23, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+@keyframes quotePulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(29, 78, 216, 0.36);
+  }
+  70% {
+    box-shadow: 0 0 0 7px rgba(29, 78, 216, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(29, 78, 216, 0);
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes dashFlow {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 340ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-slide-up {
+  animation: slideUp 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.connector-animated {
+  stroke-dasharray: 5 4;
+  animation: dashFlow 900ms linear infinite;
+}
+
+.quote-active {
+  animation: quotePulse 900ms cubic-bezier(0.16, 1, 0.3, 1);
+  outline: 1.5px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .animate-slide-up,
+  .quote-active,
+  .connector-animated {
+    animation: none;
+  }
+}
+
+@media print {
+  aside,
+  header,
+  .no-print {
+    display: none !important;
+  }
+  body,
+  #root,
+  main {
+    height: auto !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+  }
+  .print-only-full {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    border: none !important;
+    padding: 0 !important;
+  }
+}

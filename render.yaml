@@ -1,0 +1,52 @@
+# Render Blueprint for BriefReady (Backend API + Managed PostgreSQL)
+# Docs: https://render.com/docs/blueprint-spec
+# Configure secret environment variables (GEMINI_API_KEY, ADMIN_PASSCODE) inside the Render Dashboard.
+
+services:
+  - type: web
+    name: briefready-api
+    runtime: docker
+    plan: starter
+    region: singapore
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "3000"
+      - key: FORCE_HTTPS
+        value: "true"
+      - key: DATABASE_SSL
+        value: "true"
+      - key: STORAGE_MODE
+        value: postgres
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: ADMIN_PASSCODE
+        sync: false
+      - key: APP_URL
+        sync: false
+      - key: ALLOWED_ORIGINS
+        sync: false
+      - key: GEMINI_TIMEOUT_MS
+        value: "25000"
+      - key: REVIEW_TOKEN_MAX_DAYS
+        value: "90"
+      - key: SESSION_TTL_HOURS
+        value: "168"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: briefready-db
+          property: connectionString
+    disk:
+      name: briefready-exports
+      mountPath: /app/data/exports
+      sizeGB: 2
+
+databases:
+  - name: briefready-db
+    plan: free
+    region: singapore
+    databaseName: briefready
+    user: briefready

@@ -1,0 +1,6 @@
+{
+  "name": "BriefReady",
+  "description": "Turn messy client messages into proof-backed project briefs. Every confirmed detail is verified against an exact quote from the client, vague words are flagged, missing gaps become prioritized questions, and replies update the brief with diffs.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
